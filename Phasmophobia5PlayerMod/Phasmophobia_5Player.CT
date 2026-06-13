@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable>
+  <CheatEntries>
+    <CheatEntry>
+      <ID>0</ID>
+      <Description>"Force MaxPlayers = 5"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+// Find where RoomOptions.MaxPlayers is being set to 4
+// and change it to 5
+
+aobscanmodule(MaxPlayersSet,GameAssembly.dll,C6 * * * * * 04) // mov byte ptr [reg+offset],04
+alloc(newmem,$1000)
+
+label(code)
+label(return)
+
+newmem:
+  // Change 4 to 5
+  mov byte ptr [rax+12],05  // Assuming RoomOptions.MaxPlayers is at offset 0x12
+  jmp return
+
+MaxPlayersSet:
+  jmp newmem
+  nop
+  nop
+return:
+
+registersymbol(MaxPlayersSet)
+
+[DISABLE]
+MaxPlayersSet:
+  db C6 40 12 04  // Original bytes
+
+unregistersymbol(MaxPlayersSet)
+dealloc(newmem)
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+</CheatTable>

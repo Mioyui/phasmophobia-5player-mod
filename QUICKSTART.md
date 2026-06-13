@@ -1,158 +1,104 @@
-# 快速开始指南
+# 快速开始 - 5 分钟安装补丁
 
-## 📋 当前状态
+## 📥 下载文件
 
-### ✅ 已准备就绪
-- BepInEx IL2CPP v6.0.0-pre.2 已下载 (28MB)
-- Il2CppDumper v6.7.46 已下载并解压
-- 安装脚本已创建
-- 项目文档已完成
+从 [Releases](../../releases) 下载：
+- `patch_dll_fast.ps1` - 补丁脚本
 
-### ⚠️ 需要手动操作
-- **安装 .NET 6.0 Desktop Runtime**（必须）
+或直接从仓库下载此文件。
 
-## 🚀 立即开始
+---
 
-### 步骤 1: 安装 .NET 6.0 Runtime
+## 🚀 安装步骤
 
-1. 访问官方下载页面：
-   ```
-   https://dotnet.microsoft.com/download/dotnet/6.0
-   ```
+### 1. 找到游戏目录
 
-2. 下载 **Desktop Runtime** Windows x64 版本
-   - 直接下载链接: https://dotnet.microsoft.com/download/dotnet/thank-you/runtime-desktop-6.0.35-windows-x64-installer
-
-3. 运行安装程序并完成安装
-
-4. 验证安装（打开新的 PowerShell 窗口）：
-   ```powershell
-   dotnet --list-runtimes
-   ```
-   应该看到类似：`Microsoft.NETCore.App 6.0.x`
-
-### 步骤 2: 运行安装脚本
-
-在 PowerShell 中执行：
-
-```powershell
-cd D:\web\Phasmophobia
-.\install.ps1
+默认路径：
+```
+C:\Program Files (x86)\Steam\steamapps\common\Phasmophobia
+或
+D:\steam\steamapps\common\Phasmophobia
 ```
 
-**如果提示权限问题**，使用管理员权限运行 PowerShell：
+### 2. 运行补丁脚本
+
+**方法A**：右键脚本，选择 "以 PowerShell 运行"
+
+**方法B**：打开 PowerShell，执行：
 ```powershell
+# 进入脚本所在目录
+cd "脚本下载位置"
+
+# 如果是第一次运行 PowerShell 脚本，需要设置执行策略
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-.\install.ps1
+
+# 运行脚本（默认路径）
+.\patch_dll_fast.ps1
+
+# 或指定游戏路径
+.\patch_dll_fast.ps1 -GamePath "你的游戏路径"
 ```
 
-### 步骤 3: 首次运行游戏
+### 3. 等待完成
 
-1. 启动恐鬼症游戏
-2. 游戏会启动稍慢（BepInEx 正在初始化）
-3. 查看控制台窗口，应该看到 BepInEx 的日志输出
-4. 正常进入游戏后关闭
-
-### 步骤 4: 验证 BepInEx 安装
-
-检查以下文件是否已生成：
+脚本会显示：
 ```
-D:\steam\steamapps\common\Phasmophobia\
-  ├── BepInEx\
-  │   ├── core\
-  │   ├── config\
-  │   ├── plugins\          ← 未来放置 mod 的位置
-  │   └── LogOutput.log     ← 日志文件
-  ├── doorstop_config.ini
-  └── winhttp.dll
+[OK] 0x8FD249: 04 → 05
+[OK] 0x8FDE49: 04 → 05
+...
+SUCCESS!
+Patched 10 locations
 ```
 
-## 📊 安装脚本功能说明
+### 4. 启动游戏
 
-自动化安装脚本 (`install.ps1`) 会执行以下操作：
+直接启动游戏，创建房间，邀请朋友加入！
 
-1. ✅ **检查 .NET 6.0 运行时** - 确保环境满足要求
-2. ✅ **验证游戏目录** - 检查游戏文件完整性
-3. ✅ **备份游戏文件** - 自动备份关键文件（可回滚）
-4. ✅ **安装 BepInEx** - 将 BepInEx 框架复制到游戏目录
-5. ✅ **提取程序集** - 使用 Il2CppDumper 分析游戏代码
-6. ✅ **生成开发文件** - 为 mod 开发准备必要的引用文件
+---
 
-## 🔍 安装后检查清单
+## ✅ 验证安装
 
-运行完安装脚本后，验证以下内容：
+1. 启动游戏
+2. 创建多人房间
+3. 让 5 个玩家尝试加入
+4. 如果都能加入，说明成功！
 
-- [ ] BepInEx 目录已创建
-- [ ] LogOutput.log 文件存在且有内容
-- [ ] 工具目录中有 `dump_output` 文件夹
-- [ ] `dump_output` 中有 `dump.cs` 和 `DummyDll` 文件夹
-- [ ] 游戏可以正常启动（虽然会慢一点）
+---
 
-## 📝 下一阶段预览
+## ⚠️ 重要提醒
 
-安装完成后，开发流程将进入：
+1. **所有玩家都需要安装补丁**
+2. **游戏更新后需要重新打补丁**
+3. **仅建议在私人房间使用**
 
-### 阶段 2: 代码分析
-- 分析提取的 C# 伪代码
-- 搜索玩家管理相关的类：
-  - `PlayerManager`
-  - `NetworkManager`
-  - `LobbyManager`
-  - `RoomSettings`
-- 定位4人限制的代码位置
+---
 
-### 阶段 3: Mod 开发
-- 创建 BepInEx 插件项目
-- 使用 Harmony 库 Hook 关键方法
-- 修改玩家数量限制
-- 扩展UI和网络同步逻辑
+## 🔄 卸载/恢复
 
-### 阶段 4: 测试
-- 本地测试5人连接
-- 验证游戏机制正常运作
-- 调试和优化
+### 方法1: 使用备份文件
 
-## ⚠️ 重要提示
+打补丁时会自动创建 `GameAssembly.dll.backup`，恢复它：
 
-### 风险警告
-- ✋ **可能违反游戏 EULA**
-- ✋ **可能导致账号封禁**
-- ✋ **仅建议在私人服务器使用**
-- ✋ **游戏更新会导致 mod 失效**
-
-### 备份重要
-安装脚本会自动备份，但建议手动额外备份整个游戏目录。
-
-## 🆘 故障排除
-
-### 问题：游戏无法启动
-**解决方案**：
-1. 删除游戏目录中的 `BepInEx` 文件夹
-2. 删除 `doorstop_config.ini` 和 `winhttp.dll`
-3. 从备份恢复游戏文件
-4. 验证游戏完整性（Steam 右键游戏 → 属性 → 本地文件 → 验证完整性）
-
-### 问题：看不到 BepInEx 控制台
-**解决方案**：
-编辑 `BepInEx\config\BepInEx.cfg`：
-```ini
-[Logging.Console]
-Enabled = true
+```powershell
+Copy-Item "GameAssembly.dll.backup" -Destination "GameAssembly.dll" -Force
 ```
 
-### 问题：Il2CppDumper 提取失败
-**解决方案**：
-1. 确认 .NET 6.0 已正确安装
-2. 以管理员权限运行
-3. 临时关闭杀毒软件
+### 方法2: Steam 验证完整性
 
-## 📞 获取帮助
+```
+1. 打开 Steam
+2. 右键恐鬼症 → 属性
+3. 本地文件 → 验证游戏文件完整性
+```
 
-如遇到问题，请查看：
-- BepInEx 日志: `D:\steam\steamapps\common\Phasmophobia\BepInEx\LogOutput.log`
-- 操作日志: `D:\web\Phasmophobia\.claude\operations-log.md`
-- 项目文档: `D:\web\Phasmophobia\README.md`
+---
 
-## 🎯 准备好了吗？
+## 🐛 遇到问题？
 
-完成上述步骤后，告诉我 "安装完成"，我将继续进行代码分析和 mod 开发！
+- **游戏无法启动**: 恢复备份或验证完整性
+- **第5人无法加入**: 确保所有人都安装了补丁
+- **其他问题**: 查看 [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md)
+
+---
+
+**就这么简单！享受五人联机的乐趣吧！** 🎉

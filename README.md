@@ -1,115 +1,261 @@
-# 恐鬼症五人联机 Mod 开发指南
+# Phasmophobia 五人联机补丁
 
-## 项目状态
-🚧 **开发中** - 当前正在配置开发环境
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![.NET 6.0](https://img.shields.io/badge/.NET-6.0-blue.svg)](https://dotnet.microsoft.com/download/dotnet/6.0)
 
-## 项目目标
-为恐鬼症（Phasmophobia）游戏制作一个支持五人联机的 mod，突破原版四人限制。
+恐鬼症（Phasmophobia）五人联机补丁 - 突破原版四人联机限制，支持五人同时游玩。
 
-## 游戏信息
-- **游戏路径**: `D:\steam\steamapps\common\Phasmophobia`
-- **引擎**: Unity IL2CPP
-- **主程序**: GameAssembly.dll (106MB)
-- **网络服务**: Unity Services + Vivox
-- **当前限制**: 最多4人联机
+A mod for Phasmophobia that enables 5-player co-op gameplay, breaking the original 4-player limit.
 
-## 技术方案
-使用 **BepInEx IL2CPP** 框架进行运行时代码注入和修改。
+---
 
-## 开发环境要求
+## ⚠️ 免责声明 / Disclaimer
 
-### 必需软件
-1. **.NET 6.0 Desktop Runtime** (Il2CppDumper 需要)
-   - 下载地址: https://dotnet.microsoft.com/download/dotnet/6.0
-   - 选择 "Desktop Runtime" Windows x64 版本
-   - 安装后重启终端
+**中文**：
+- 本项目仅供学习和研究目的
+- 使用此补丁可能违反游戏服务条款
+- 可能导致账号被封禁
+- 使用者需自行承担所有风险
+- **强烈建议仅在私人房间与朋友使用**
 
-2. **BepInEx IL2CPP** (v6.0.0-pre.2)
-   - 已下载到: `D:\web\Phasmophobia\tools\BepInEx`
-   - 需要复制到游戏根目录
+**English**:
+- This project is for educational and research purposes only
+- Using this mod may violate the game's Terms of Service
+- May result in account bans
+- Use at your own risk
+- **Strongly recommended for private lobbies with friends only**
 
-3. **Il2CppDumper** (v6.7.46)
-   - 已下载到: `D:\web\Phasmophobia\tools\Il2CppDumper`
-   - 用于提取游戏程序集信息
+---
 
-## 开发步骤
+## 🚀 快速开始 / Quick Start
 
-### 阶段1: 环境搭建 ✅
-- [x] 下载 BepInEx IL2CPP
-- [x] 下载 Il2CppDumper
-- [ ] 安装 .NET 6.0 Runtime ⚠️ **需要手动安装**
-- [ ] 将 BepInEx 复制到游戏目录
-- [ ] 首次运行游戏生成配置文件
+### 方式1: 自动补丁脚本（推荐）
 
-### 阶段2: 逆向分析 ⏳
-- [ ] 使用 Il2CppDumper 提取游戏程序集
-- [ ] 分析玩家管理相关类
-- [ ] 定位网络同步逻辑
-- [ ] 找到4人限制的代码位置
+**下载** `patch_dll_fast.ps1` 脚本并运行：
 
-### 阶段3: Mod 开发 ⏳
-- [ ] 创建 BepInEx 插件项目
-- [ ] Hook 玩家数量检查方法
-- [ ] 扩展玩家数组/列表
-- [ ] 修改 UI 显示逻辑
+```powershell
+# 以管理员身份运行 PowerShell
+.\patch_dll_fast.ps1
+```
 
-### 阶段4: 测试验证 ⏳
-- [ ] 本地测试5人连接
-- [ ] 验证网络同步
-- [ ] 测试游戏机制
+**完成！** 脚本会自动备份并修改游戏文件。
 
-## 当前进度
+### 方式2: 手动修改
 
-### ✅ 已完成
-- 项目规划和任务分解
-- Il2CppDumper 工具准备就绪
-- BepInEx 框架下载完成
+查看详细教程：[INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md)
 
-### 🚧 进行中
-- 等待 .NET 6.0 安装
-- BepInEx 安装到游戏目录
+---
 
-### ⏳ 待完成
-- 游戏程序集提取
-- 代码分析和定位
-- Mod 插件开发
+## ✨ 功能特性 / Features
 
-## 重要提醒
+- ✅ 支持 5 人同时联机游玩
+- ✅ 直接修改游戏 DLL 文件，无需额外加载器
+- ✅ 自动备份原文件
+- ✅ 适用于 Unity 2022.3.40 IL2CPP 版本
+- ✅ 所有玩家安装后即可游玩
 
-### ⚠️ 风险警告
-1. **封号风险**: 修改游戏可能导致账号被封禁
-2. **反作弊**: 游戏可能检测到 mod 并阻止运行
-3. **兼容性**: 游戏更新后 mod 可能失效
-4. **仅限研究**: 建议仅在私人服务器使用
+---
 
-### 📝 法律声明
-本项目仅用于学习和研究目的，使用者需自行承担风险。
+## 📋 系统要求 / Requirements
 
-## 下一步操作
+- **游戏**: Phasmophobia (Steam)
+- **平台**: Windows 10/11
+- **版本**: Unity 2022.3.40f1
+- **重要**: 所有玩家都必须安装补丁
 
-请手动完成以下步骤：
+---
 
-1. **安装 .NET 6.0 Desktop Runtime**
-   ```
-   访问: https://dotnet.microsoft.com/download/dotnet/6.0
-   下载并安装 "Desktop Runtime" Windows x64 版本
-   ```
+## 📖 完整安装教程 / Full Installation Guide
 
-2. **验证安装**
-   ```bash
-   dotnet --list-runtimes
-   ```
-   应该看到 `Microsoft.NETCore.App 6.0.x` 或类似版本
+详见 [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md)
 
-3. **继续开发**
-   安装完成后，我将继续执行程序集提取和分析步骤。
+### 简要步骤
 
-## 工具路径
-- BepInEx: `D:\web\Phasmophobia\tools\BepInEx\`
-- Il2CppDumper: `D:\web\Phasmophobia\tools\Il2CppDumper\`
-- 输出目录: `D:\web\Phasmophobia\tools\dump_output\`
+1. **备份游戏文件**（脚本自动完成）
+2. **修改 `GameAssembly.dll`**（将 10 个位置的 `04` 改为 `05`）
+3. **启动游戏测试**
 
-## 参考资料
-- [BepInEx 文档](https://docs.bepinex.dev/)
-- [Il2CppDumper GitHub](https://github.com/Perfare/Il2CppDumper)
-- [Unity IL2CPP Modding 指南](https://docs.bepinex.dev/master/articles/user_guide/installation/unity_il2cpp.html)
+---
+
+## 🎮 使用方法 / Usage
+
+1. **所有玩家必须安装补丁**
+2. 房主创建多人房间
+3. 其他玩家通过房间代码加入
+4. 第 5 个玩家可以成功加入
+
+---
+
+## 🐛 已知限制 / Known Limitations
+
+1. **UI 显示问题**
+   - 游戏 UI 只有 4 个玩家槽位
+   - 第 5 个玩家可以游玩，但 UI 可能无法完整显示
+
+2. **出生点**
+   - 地图可能只有 4 个设计好的出生点
+   - 第 5 个玩家可能在同一位置生成
+
+3. **游戏平衡**
+   - 任务难度未针对 5 人平衡
+   - 可能影响游戏体验
+
+4. **游戏更新**
+   - 每次游戏更新会覆盖补丁
+   - 需要重新打补丁
+
+---
+
+## 🔄 恢复原文件 / Restore Original
+
+### 使用备份
+
+```powershell
+Copy-Item "GameAssembly.dll.backup" -Destination "GameAssembly.dll" -Force
+```
+
+### 或通过 Steam
+
+```
+Steam → 库 → 右键恐鬼症 → 属性 → 本地文件 → 验证游戏文件完整性
+```
+
+---
+
+## 🛠️ 技术细节 / Technical Details
+
+### 工作原理
+
+补丁修改了 `Photon.Realtime.RoomOptions.MaxPlayers` 字段的赋值指令：
+
+```assembly
+; 原始代码
+mov byte ptr [reg+12h], 04h   ; MaxPlayers = 4
+
+; 修改后
+mov byte ptr [reg+12h], 05h   ; MaxPlayers = 5
+```
+
+### 修改位置
+
+共修改 10 个位置，包括：
+- `PhotonNetwork.CreateRoom`
+- `PhotonNetwork.JoinOrCreateRoom`
+- 其他房间初始化函数
+
+### 为什么需要所有玩家安装？
+
+- Photon 网络会验证房间配置
+- 客户端和服务器端都需要一致的人数限制
+- 否则会导致连接失败或不兼容
+
+---
+
+## 📂 项目结构 / Project Structure
+
+```
+Phasmophobia-5Player-Mod/
+├── patch_dll_fast.ps1              # 快速补丁脚本（推荐）
+├── INSTALLATION_GUIDE.md           # 详细安装教程
+├── README.md                       # 本文件
+├── LICENSE                         # MIT 许可证
+├── Phasmophobia5PlayerMod/         # BepInEx Mod 源代码（研究用）
+│   ├── Plugin.cs
+│   └── PluginInfo.cs
+├── Phasmophobia5PlayerPatcher/     # 内存补丁工具（研究用）
+├── tools/                          # 开发工具
+│   ├── Il2CppDumper/               # IL2CPP 分析工具
+│   └── dump_output/                # 游戏程序集分析结果
+└── docs/                           # 技术文档
+    ├── IDA_ANALYSIS_GUIDE.md       # IDA Pro 分析指南
+    ├── BYPASS_DETECTION_GUIDE.md   # 反作弊分析
+    └── ANTI_CHEAT_ANALYSIS.md      # 技术障碍分析
+```
+
+---
+
+## 🔍 故障排除 / Troubleshooting
+
+### 问题：游戏无法启动
+
+**解决**：
+1. 恢复备份文件
+2. 通过 Steam 验证游戏完整性
+3. 确认游戏版本是否匹配
+
+### 问题：第 5 个玩家无法加入
+
+**解决**：
+1. 检查所有玩家是否都安装了补丁
+2. 确认补丁正确应用（10 个位置都修改了）
+3. 尝试重新创建房间
+
+### 问题：游戏崩溃
+
+**解决**：
+1. 立即恢复备份文件
+2. 检查游戏版本是否更新
+3. 重新下载补丁脚本
+
+---
+
+## 🧪 开发与贡献 / Development
+
+本项目展示了完整的 IL2CPP Unity 游戏 modding 流程：
+
+### 技术栈
+- **Il2CppDumper** - 提取游戏程序集
+- **IDA Pro** - 逆向分析
+- **BepInEx** - Mod 加载框架（研究用）
+- **Harmony** - 运行时补丁（研究用）
+
+### 从源码构建
+
+查看 [DEVELOPMENT.md](docs/DEVELOPMENT.md) 获取详细开发文档。
+
+---
+
+## 📝 更新日志 / Changelog
+
+### v1.0.0 (2026-06-13)
+
+- ✅ 初始版本
+- ✅ 支持五人联机
+- ✅ 提供自动补丁脚本
+- ✅ 完整的安装教程
+
+---
+
+## 🙏 致谢 / Credits
+
+- [BepInEx](https://github.com/BepInEx/BepInEx) - IL2CPP Modding 框架
+- [Harmony](https://github.com/pardeike/Harmony) - 运行时补丁库
+- [Il2CppDumper](https://github.com/Perfare/Il2CppDumper) - IL2CPP 逆向工具
+- Photon Unity Networking - 网络框架
+- 社区贡献者
+
+---
+
+## ⚖️ 法律声明 / Legal
+
+本项目与 Kinetic Games（恐鬼症开发商）无关。Phasmophobia 是 Kinetic Games 的商标。
+
+This project is not affiliated with Kinetic Games. Phasmophobia is a trademark of Kinetic Games.
+
+---
+
+## 📞 支持 / Support
+
+- **安装问题**: 查看 [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md)
+- **技术问题**: 查看 [Issues](../../issues)
+- **贡献代码**: 查看 [CONTRIBUTING.md](CONTRIBUTING.md)
+
+---
+
+## 📜 许可证 / License
+
+本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件。
+
+---
+
+**⚠️ 再次提醒**：使用此补丁可能违反游戏服务条款，仅供学习研究，使用风险自负。
