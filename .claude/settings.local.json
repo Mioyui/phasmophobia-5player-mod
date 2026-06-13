@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -f BepInEx_IL2CPP.zip)",
+      "Bash(powershell -Command \"Invoke-WebRequest -Uri 'https://github.com/BepInEx/BepInEx/releases/download/v6.0.0-pre.2/BepInEx-IL2CPP-x64-6.0.0-pre.2.zip' -OutFile 'BepInEx_IL2CPP.zip' -UserAgent 'Mozilla/5.0'\")",
+      "WebSearch",
+      "WebFetch(domain:builds.bepinex.dev)",
+      "Bash(powershell -Command \"Invoke-WebRequest -Uri 'https://builds.bepinex.dev/projects/bepinex_be/692/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.692%2B42a6727.zip' -OutFile 'BepInEx_IL2CPP.zip' -UserAgent 'Mozilla/5.0'\")",
+      "Bash(powershell -Command ' *)",
+      "Bash(unzip -q Il2CppDumper.zip -d Il2CppDumper)",
+      "Bash(mkdir -p dump_output)",
+      "Bash(./Il2CppDumper/Il2CppDumper.exe 'D:\\\\steam\\\\steamapps\\\\common\\\\Phasmophobia\\\\GameAssembly.dll' 'D:\\\\steam\\\\steamapps\\\\common\\\\Phasmophobia\\\\Phasmophobia_Data\\\\il2cpp_data\\\\Metadata\\\\global-metadata.dat' dump_output)",
+      "Bash(dotnet *)"
+    ]
+  }
+}
