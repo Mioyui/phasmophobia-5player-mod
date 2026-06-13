@@ -1,0 +1,90 @@
+# .NET Build Output
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.user
+*.suo
+*.cache
+
+# Visual Studio / Rider
+.vs/
+.vscode/
+.idea/
+*.csproj.user
+*.sln.DotSettings.user
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+
+# Build Results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Game Installation Directory (DO NOT UPLOAD)
+# These contain the actual game files and Steam installation
+D:\steam/
+*.steam/
+
+# BepInEx Runtime Files (DO NOT UPLOAD)
+# These are generated when the game runs
+BepInEx/interop/
+BepInEx/unity-libs/
+BepInEx/cache/
+BepInEx/LogOutput.log
+BepInEx/ErrorLog.log
+BepInEx/.doorstop_version
+
+# Il2CppDumper Output (LARGE FILES - DO NOT UPLOAD)
+# These are extracted from the game and are huge
+tools/dump_output/
+dump_output/
+DummyDll/
+*.cs.txt
+dump.cs
+il2cpp.h
+script.json
+stringliteral.json
+
+# Downloaded Tools (users should download themselves)
+tools/Il2CppDumper.zip
+tools/BepInEx*.zip
+tools/BepInEx_*/
+tools/dotnet-*.exe
+
+# Backup Files
+backup_*/
+*.bak
+*.backup
+
+# Temporary Files
+*.tmp
+*.temp
+~*
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Personal Configuration
+*.local.json
+appsettings.Development.json
+
+# Logs
+*.log
+logs/
+
+# User-Specific Paths (if any hardcoded)
+# Uncomment and add if you have any
+# my_local_config.txt
