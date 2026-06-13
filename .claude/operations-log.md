@@ -95,6 +95,59 @@
 - 定位关键的网络同步逻辑
 - 开始 mod 插件开发
 
+## 阶段3完成：代码分析
+- ✅ 成功定位玩家限制位置
+- ✅ 确认技术架构（Photon PUN + IL2CPP）
+- ✅ 找到关键证据：`maxPlayers = 4` 字符串
+- ✅ 识别核心类：LobbyController, RoomOptions
+- ✅ 生成详细的代码分析报告
+
+## 阶段4完成：Mod 开发
+- ✅ 解决 BepInEx metadata v31 兼容问题
+  - 旧版 be.697 不支持 Unity 2022.3.40 (metadata v31)
+  - 升级到 be.764（支持 metadata v31）
+  - 成功部署新版 BepInEx 到游戏目录
+- ✅ 创建完整的 C# mod 插件项目
+  - `Plugin.cs` - 主插件和 Harmony 补丁
+  - `PluginInfo.cs` - 元数据
+  - `Phasmophobia5PlayerMod.csproj` - 项目文件
+  - `build.ps1` - 自动化构建脚本
+  - `README.md` - 完整文档
+- ✅ 实现三层补丁策略
+  - RoomOptions.MaxPlayers Setter Hook
+  - RoomOptions Constructor Hook
+  - PhotonNetwork.CreateRoom Hook
+
+## 当前状态
+**Mod 代码已完成，等待编译和测试**
+
+### 完成的工作
+1. ✅ 环境搭建（BepInEx IL2CPP be.764）
+2. ✅ 程序集提取（Il2CppDumper）
+3. ✅ 代码分析和定位
+4. ✅ Mod 插件开发
+
+### 待完成
+1. ⏳ 安装 .NET SDK（用户手动）
+2. ⏳ 编译 mod 插件
+3. ⏳ 游戏内测试
+
+## 文件清单
+
+### 项目文件
+```
+D:\web\Phasmophobia\Phasmophobia5PlayerMod\
+├── Phasmophobia5PlayerMod.csproj  - 项目配置
+├── Plugin.cs                       - 主插件代码
+├── PluginInfo.cs                   - 插件元数据
+├── build.ps1                       - 构建脚本
+└── README.md                       - 完整文档
+```
+
+### 部署位置
+- **目标**: `D:\steam\steamapps\common\Phasmophobia\BepInEx\plugins\`
+- **BepInEx**: be.764（已升级，支持 metadata v31）
+
 ## 风险提示
 - ⚠️ 可能触发反作弊系统
 - ⚠️ 可能导致账号封禁

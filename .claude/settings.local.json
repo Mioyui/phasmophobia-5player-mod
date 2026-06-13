@@ -10,7 +10,11 @@
       "Bash(unzip -q Il2CppDumper.zip -d Il2CppDumper)",
       "Bash(mkdir -p dump_output)",
       "Bash(./Il2CppDumper/Il2CppDumper.exe 'D:\\\\steam\\\\steamapps\\\\common\\\\Phasmophobia\\\\GameAssembly.dll' 'D:\\\\steam\\\\steamapps\\\\common\\\\Phasmophobia\\\\Phasmophobia_Data\\\\il2cpp_data\\\\Metadata\\\\global-metadata.dat' dump_output)",
-      "Bash(dotnet *)"
+      "Bash(dotnet *)",
+      "Bash(unzip -q -o BepInEx_764.zip -d BepInEx_764)",
+      "Bash(where dotnet *)",
+      "Bash(where msbuild *)",
+      "Bash(powershell *)"
     ]
   }
 }
